@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="transaction.css">
+   
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <h1>Transactions</h1>
+            </div>
+           
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card summary-card income-card">
+                <div class="card-title">Total Income</div>
+                <div class="card-value">$8,450.00</div>
+            </div>
+            <div class="card summary-card expense-card">
+                <div class="card-title">Total Expenses</div>
+                <div class="card-value">$3,220.50</div>
+            </div>
+            <div class="card summary-card balance-card">
+                <div class="card-title">Net Balance</div>
+                <div class="card-value">$5,229.50</div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="card">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="type-filter">Type</label>
+                    <select id="type-filter">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="salary">Salary</option>
+                        <option value="freelance">Freelance</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="start-date">From</label>
+                    <input type="date" id="start-date">
+                </div>
+                <div class="filter-group">
+                    <label for="end-date">To</label>
+                    <input type="date" id="end-date">
+                </div>
+                <div class="filter-group" style="justify-content: flex-end;">
+                    <button id="add-transaction-btn" style="align-self: flex-end;">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="card add-transaction" id="add-transaction-form">
+            <h2 style="margin-bottom: 20px;">Add New Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food & Dining</option>
+                            <option value="transport">Transportation</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="bills">Bills & Utilities</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="salary">Salary</option>
+                            <option value="freelance">Freelance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="notes">Notes (Optional)</label>
+                        <input type="text" id="notes" placeholder="Add a note about this transaction">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+                    <button type="submit">Add Transaction</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Transaction Table -->
+        <div class="card">
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th>Date <i class="fas fa-sort"></i></th>
+                        <th>Type <i class="fas fa-sort"></i></th>
+                        <th>Category <i class="fas fa-sort"></i></th>
+                        <th>Amount <i class="fas fa-sort"></i></th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Aug 15, 2023</td>
+                        <td class="type-income">Income</td>
+                        <td><span class="category-badge category-salary">Salary</span></td>
+                        <td class="type-income">+$4,500.00</td>
+                        <td>Monthly salary</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 12, 2023</td>
+                        <td class="type-expense">Expense</td>
+                        <td><span class="category-badge category-food">Food</span></td>
+                        <td class="type-expense">-$85.20</td>
+                        <td>Weekly groceries</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 10, 2023</td>
+                        <td class="type-income">Income</td>
+                        <td><span class="category-badge category-freelance">Freelance</span></td>
+                        <td class="type-income">+$1,200.00</td>
+                        <td>Web design project</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 08, 2023</td>
+                        <td class="type-expense">Expense</td>
+                        <td><span class="category-badge category-bills">Bills</span></td>
+                        <td class="type-expense">-$120.50</td>
+                        <td>Electricity bill</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 05, 2023</td>
+                        <td class="type-expense">Expense</td>
+                        <td><span class="category-badge category-transport">Transport</span></td>
+                        <td class="type-expense">-$45.00</td>
+                        <td>Gas refill</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 03, 2023</td>
+                        <td class="type-expense">Expense</td>
+                        <td><span class="category-badge category-entertainment">Entertainment</span></td>
+                        <td class="type-expense">-$65.00</td>
+                        <td>Movie tickets</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Aug 01, 2023</td>
+                        <td class="type-expense">Expense</td>
+                        <td><span class="category-badge category-shopping">Shopping</span></td>
+                        <td class="type-expense">-$89.99</td>
+                        <td>New headphones</td>
+                        <td class="action-buttons">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="transaction.js"></script>
+</body>
+</html>

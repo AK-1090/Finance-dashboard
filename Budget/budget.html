@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="budget.css">
+   
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <h1>Budget</h1>
+            </div>
+        
+        </header>
+
+        <!-- Budget Overview -->
+        <div class="summary-cards">
+            <div class="card summary-card budget-card">
+                <div class="card-title">Total Budget</div>
+                <div class="card-value">$3,500.00</div>
+            </div>
+            <div class="card summary-card spent-card">
+                <div class="card-title">Total Spent</div>
+                <div class="card-value">$2,150.50</div>
+            </div>
+            <div class="card summary-card remaining-card">
+                <div class="card-title">Remaining</div>
+                <div class="card-value">$1,349.50</div>
+            </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="card">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Overall Budget Usage</span>
+                    <span>61.4%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-value" style="width: 61.4%; background-color: var(--primary);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Budget Button -->
+        <div class="card">
+            <button id="add-budget-btn" style="width: 100%;">
+                <i class="fas fa-plus"></i> Add New Budget
+            </button>
+        </div>
+
+        <!-- Add Budget Form -->
+        <div class="card add-budget" id="add-budget-form">
+            <h2 style="margin-bottom: 20px;">Add New Budget</h2>
+            <form id="budget-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food & Dining</option>
+                            <option value="housing">Housing & Rent</option>
+                            <option value="transport">Transportation</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="health">Health & Fitness</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Budget Amount</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="period">Time Period</label>
+                        <select id="period" required>
+                            <option value="">Select Period</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+                    <button type="submit">Save Budget</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Budget Cards -->
+        <div class="budget-cards">
+            <!-- Food Budget Card -->
+            <div class="card category-card category-food">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h3>Food & Dining</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$450 / $600</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 75%; background-color: #ff9f1c;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Housing Budget Card -->
+            <div class="card category-card category-housing">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div>
+                            <h3>Housing & Rent</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$1,200 / $1,200</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 100%; background-color: #e71d36;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Budget Card -->
+            <div class="card category-card category-transport">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div>
+                            <h3>Transportation</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$180 / $300</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 60%; background-color: #2ec4b6;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shopping Budget Card -->
+            <div class="card category-card category-shopping">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div>
+                            <h3>Shopping</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$320 / $400</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 80%; background-color: #f72585;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Utilities Budget Card -->
+            <div class="card category-card category-utilities">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3>Utilities</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$150 / $200</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 75%; background-color: #4361ee;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entertainment Budget Card -->
+            <div class="card category-card category-entertainment">
+                <div class="category-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="category-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <div>
+                            <h3>Entertainment</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary);">Monthly Budget</p>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>$75 / $100</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" style="width: 75%; background-color: #7209b7;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="card">
+                <h2 style="margin-bottom: 15px;">Spending by Category</h2>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h2 style="margin-bottom: 15px;">Budget vs. Spent</h2>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="alerts-section">
+            <h2 style="margin-bottom: 15px;">Budget Alerts</h2>
+            
+            <div class="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-content">
+                    <div class="alert-title">Shopping budget exceeded 80%</div>
+                    <div class="alert-desc">You've spent $320 of your $400 budget (80%)</div>
+                </div>
+            </div>
+            
+            <div class="alert">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="alert-content">
+                    <div class="alert-title">Housing budget fully utilized</div>
+                    <div class="alert-desc">You've spent all of your $1,200 housing budget</div>
+                </div>
+            </div>
+            
+            <div class="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-content">
+                    <div class="alert-title">Food budget nearing limit</div>
+                    <div class="alert-desc">You've spent $450 of your $600 budget (75%)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <script src="budget.js"></script>
+</body>
+</html>

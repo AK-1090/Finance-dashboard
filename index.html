@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="index.css">
+   
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <h1>Finance Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Transaction/transaction.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                <li><a href="Budget/budget.html"><i class="fas fa-chart-pie"></i> Budgets</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> Investments</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Atharva+k&background=random" alt="User">
+                    <span>Atharva Kulkarni</span>
+                </div>
+            </div>
+
+            <!-- Overview Cards -->
+            <div class="dashboard-grid">
+                <div class="card overview-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Total Balance</h2>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="balance-amount">$24,562.00</div>
+                        <p>Updated just now</p>
+                        <div class="income-expense">
+                            <div class="income">
+                                <span>Income</span>
+                                <span class="value">$15,200</span>
+                            </div>
+                            <div class="expense">
+                                <span>Expense</span>
+                                <span class="value">$8,450</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card overview-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Monthly Budget</h2>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="balance-amount">$2,500 / $3,000</div>
+                        <p>Monthly Spending</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-value" style="width: 75%; background-color: var(--primary);"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>75% spent</span>
+                                <span>$500 left</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card overview-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Investments</h2>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="balance-amount">$42,870.00</div>
+                        <p>Portfolio Value</p>
+                        <div class="income-expense">
+                            <div class="income">
+                                <span>Today's Gain</span>
+                                <span class="value" style="color: #4cc9f0;">+$420.50</span>
+                            </div>
+                            <div class="expense">
+                                <span>Total Gain</span>
+                                <span class="value" style="color: #4cc9f0;">+$8,720</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Expense by Category</h2>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="pieChart"  height="300"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Expense Trend</h2>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Transactions</h2>
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="card-content">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Date <i class="fas fa-sort"></i></th>
+                                <th>Description <i class="fas fa-sort"></i></th>
+                                <th>Category <i class="fas fa-sort"></i></th>
+                                <th>Amount <i class="fas fa-sort"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aug 10, 2023</td>
+                                <td>Grocery Shopping</td>
+                                <td><span class="category-badge category-food">Food</span></td>
+                                <td>-$85.20</td>
+                            </tr>
+                            <tr>
+                                <td>Aug 08, 2023</td>
+                                <td>Netflix Subscription</td>
+                                <td><span class="category-badge category-entertainment">Entertainment</span></td>
+                                <td>-$15.99</td>
+                            </tr>
+                            <tr>
+                                <td>Aug 05, 2023</td>
+                                <td>Gas Station</td>
+                                <td><span class="category-badge category-transport">Transport</span></td>
+                                <td>-$45.00</td>
+                            </tr>
+                            <tr>
+                                <td>Aug 02, 2023</td>
+                                <td>Salary Deposit</td>
+                                <td><span class="category-badge" style="background-color: #c7f9cc; color: #2d6a4f;">Income</span></td>
+                                <td>+$4,500.00</td>
+                            </tr>
+                            <tr>
+                                <td>Jul 30, 2023</td>
+                                <td>Electricity Bill</td>
+                                <td><span class="category-badge category-bills">Bills</span></td>
+                                <td>-$120.50</td>
+                            </tr>
+                            <tr>
+                                <td>Jul 28, 2023</td>
+                                <td>Amazon Purchase</td>
+                                <td><span class="category-badge category-shopping">Shopping</span></td>
+                                <td>-$89.99</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Budget Progress -->
+            <div class="card budget-card">
+                <div class="card-header">
+                    <h2 class="card-title">Budget Progress</h2>
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="card-content">
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Food & Dining</span>
+                            <span>$450 / $600</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 75%; background-color: #4cc9f0;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Transportation</span>
+                            <span>$220 / $300</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 73%; background-color: #4361ee;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Entertainment</span>
+                            <span>$180 / $200</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 90%; background-color: #f8961e;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Shopping</span>
+                            <span>$350 / $400</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 87%; background-color: #f72585;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Watchlist -->
+            <div class="card investment-card">
+                <div class="card-header">
+                    <h2 class="card-title">Investment Watchlist</h2>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-icon">A</div>
+                            <div>
+                                <div>AAPL - Apple Inc.</div>
+                                <div class="stock-change positive">+1.2%</div>
+                            </div>
+                        </div>
+                        <div class="stock-price">$176.25</div>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-icon">G</div>
+                            <div>
+                                <div>GOOGL - Alphabet Inc.</div>
+                                <div class="stock-change positive">+0.8%</div>
+                            </div>
+                        </div>
+                        <div class="stock-price">$132.45</div>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-icon">M</div>
+                            <div>
+                                <div>MSFT - Microsoft Corp.</div>
+                                <div class="stock-change positive">+2.1%</div>
+                            </div>
+                        </div>
+                        <div class="stock-price">$328.79</div>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-icon">B</div>
+                            <div>
+                                <div>BTC - Bitcoin</div>
+                                <div class="stock-change negative">-1.5%</div>
+                            </div>
+                        </div>
+                        <div class="stock-price">$29,187.32</div>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-icon">E</div>
+                            <div>
+                                <div>ETH - Ethereum</div>
+                                <div class="stock-change positive">+0.4%</div>
+                            </div>
+                        </div>
+                        <div class="stock-price">$1,832.45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="index.js"></script>
+   
+</body>
+</html>
